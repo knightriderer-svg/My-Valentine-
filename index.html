@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: pink;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); }
+    100% { transform: translateY(-10vh) scale(1.2); }
+}
+
+.card {
+    background: white;
+    width: 330px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.buttons {
+    margin-top: 25px;
+    height: 80px;
+    position: relative;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background-color: #ccc;
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>PIYUSHA</h1>
+    <p>Will you be my Valentine</p>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">Yes</button>
+        <button id="noBtn" onclick="moveNo()">No</button>
+    </div>
+</div>
+
+<script>
+// Hearts generator
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+// NO button movement
+function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.left = Math.random() * 220 + "px";
+    noBtn.style.top = Math.random() * 50 + "px";
+}
+
+// YES page
+function yesClicked() {
+    document.body.innerHTML = `
+    <div style="
+        background:pink;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-family:Arial;
+    ">
+        <div style="
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            text-align:center;
+        ">
+            <h1 style="font-size:50px;">YAY!!!</h1>
+            <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" width="200">
+            <p style="font-size:22px; margin-top:20px;">
+                Best Decision Ever 😘
+            </p>
+        </div>
+    </div>`;
+}
+</script>
+
+</body>
+  </html>
